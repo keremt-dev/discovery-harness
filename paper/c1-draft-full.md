@@ -1,3 +1,5 @@
+> **Eski taslak (2026-08-13), düzeltilmedi.** Ön-kayıt, 27/29, eğitim-dışı hücre ve ham log beyanları yanlış; geçerli metin `paper/sections/*.tex`.
+
 # Reasoning Mode Breaks the Plateau: Verified LLM-Evolutionary Search Matches Three Decades of Best-Known Covering Designs
 
 **Kerem Türkyılmaz** — Independent Researcher

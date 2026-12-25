@@ -5,6 +5,17 @@ makalesinin genelleme iddiasını taşıyan FORMAL ölçüm. Protokol bölümü
 koşudan ÖNCE donduruldu (ön-kayıt disiplini); Sonuçlar bölümü koşu
 bittikten sonra dolduruldu, protokol geriye dönük DEĞİŞTİRİLMEDİ.
 
+> **Düzeltme (2026-12-25).** Aşağıdaki metin özgün haliyle bırakıldı;
+> şu üç noktada yanlış ya da eksiktir:
+> 1. "Ön-kayıt" ifadesi savunulamaz. 29 hücrenin 22'si aynı programla
+>    11 Ağustos'ta koşulmuştu (17 afin taraması + 4 regresyon + eğitim
+>    hücresi), kalan 7'si 10 Ağustos'ta önceki programla. Bu test,
+>    sonuçları büyük ölçüde bilinen hücrelerde sabit-protokollü tekrardır.
+> 2. Tohum 29 hücrenin 27'sinde değil **25'inde** geridedir (eşit:
+>    C(7,3,2), C(13,3,2), C(8,4,3), C(9,3,2)).
+> 3. C(28,9,3) ve C(13,3,2), nihai programın atasını üreten koşunun
+>    fitness setindeydi. C(32,18,5) için canlı arşiv değeri 55'tir.
+
 ## 1. İddia şablonu
 
 > "Tek bir evrilmiş program (hücre başına ayar ve yeniden eğitim

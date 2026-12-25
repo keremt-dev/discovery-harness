@@ -1,3 +1,5 @@
+> **Eski taslak (2026-08-13), düzeltilmedi.** Ön-kayıt, 27/29, eğitim-dışı hücre ve ham log beyanları yanlış; geçerli metin `paper/sections/*.tex`.
+
 # Abstract (final)
 
 LLM-driven evolutionary program search has produced striking

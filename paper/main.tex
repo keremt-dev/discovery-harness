@@ -36,21 +36,25 @@ generic greedy solver, our campaign improved $C(32,8,4)$ from 1{,}258
 to 977 blocks and then stalled: across 75 iterations and three
 configurations, including full rewrites by the flagship model with
 reasoning disabled, no mutation left the plateau. With extended
-reasoning enabled --- and nothing else changed --- the same model broke
+reasoning enabled (and the larger token and time limits it needs), the
+same model broke
 the plateau in its first improving iteration by writing a
 \emph{general} affine-geometry construction, matching the best-known
 value of 620 blocks, unimproved since 1996. A controlled repetition
 from the frozen plateau state separates the arms categorically:
 reasoning-on 3/3 breakthroughs, each independently reaching exactly
-620; reasoning-off 0/3 (one-sided $p = 0.05$; effect $-36\%$). Under
-a pre-registered 29-cell benchmark the single evolved program matched
-22 best-known values --- including four in cells where its discovered
-construction is inapplicable --- with every tie re-verified by an
-independent verifier and high cross-seed stability (25/29 identical
-triples). Direct-recall probes show the model can neither state the
-target value nor emit the artifact without writing code, dissociating
-memorization from the reasoning-to-code pathway. We release all
-certificates, frozen protocols, raw logs, and negative results.
+620; reasoning-off 0/3 (one-sided $p = 0.05$, two-sided $p = 0.10$; effect
+$-36\%$). This evidence concerns one model on one cell. On a
+fixed-protocol 29-cell benchmark, most of whose outcomes we already
+knew from exploratory runs, the single evolved program matched 22
+best-known values --- including four in cells where its discovered
+construction is inapplicable --- with every tie re-verified by a
+standalone verifier and high cross-seed stability (25/29 identical
+triples). The result is a rediscovery: the construction is
+textbook material, and two direct probes of the model do not rule out
+that it was recalled from training data. We release code,
+configurations, solution certificates, the benchmark protocol, and
+negative results; the raw run logs are no longer available.
 \end{abstract}
 
 \begin{CCSXML}
@@ -94,22 +98,26 @@ extended reasoning, exact verification, FunSearch, AlphaEvolve}
 \input{sections/10-conclusion}
 
 \section*{Reproducibility and Artifacts}
-All code, certificates, frozen protocols, and raw logs are released
-at \url{https://github.com/keremt-dev/discovery-harness} and archived
+Code, configurations, certificates, and the benchmark protocol are
+released at \url{https://github.com/keremt-dev/discovery-harness} and archived
 at DOI \href{https://doi.org/10.5281/zenodo.21920942}%
 {10.5281/zenodo.21920942}: the
 problem-agnostic harness and covering plugin (MIT license), solution
-certificates with a standalone stdlib verifier (CC-BY 4.0), the
-pre-registered benchmark protocol with its results table, the
-controlled-experiment slice logs, and the contamination probe
-transcripts. Every tie claimed in this paper can be re-verified in
+certificates with a standalone stdlib verifier (CC-BY 4.0), and the benchmark protocol with its results table. The raw
+evolution logs, including those of the controlled experiment in
+Section~\ref{sec:experiment}, and the contamination probe transcripts
+were not archived and are no longer available; the corresponding
+numbers in this paper come from summaries recorded in the repository
+when the runs were made, and cannot be re-derived from released
+data. Every tie claimed in this paper can be re-verified in
 minutes with \texttt{python verify\_cover.py v k t solution.txt},
 which shares no code with the harness. The evolution runs used
 OpenEvolve 0.3.2 \cite{openevolve} with configuration files included
 in the repository; model access went through a local
 OpenAI-compatible proxy, and we document the serving-stack behaviors
 (reasoning-mode payload overrides, ensemble-seeding pathology) that
-affect reproduction.
+affect reproduction. The proxy configurations and the requests sent
+upstream are not part of the release.
 
 \begin{acks}
 The problem-selection methodology of the broader discovery programme
