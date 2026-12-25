@@ -34,7 +34,8 @@ contamination could at most affect the interpretation (discovery
 vs.\ rediscovery) --- and we claim only rediscovery.
 
 \textbf{Exploratory probes.} We probed the deployed model directly,
-with one call per probe (temperature 0). Asked for the best-known value of $C(32,8,4)$, the
+with one call per probe (temperature configured as 0, which the model
+may not have received; Section~\ref{sec:limitations}). Asked for the best-known value of $C(32,8,4)$, the
 reasoning-disabled model \emph{declined to produce a number}, stating
 it did not reliably know it. Asked to emit an explicit covering as
 plain text --- no code allowed --- the reasoning-enabled model

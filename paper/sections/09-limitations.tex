@@ -25,6 +25,18 @@ exploratory runs had revealed most outcomes
 (Section~\ref{sec:benchmark}), so the 22/29 rate describes this cell
 set and should not be read as an estimate for the repository at large.
 
+\textbf{Serving path.} All model calls went through a local proxy that
+translates OpenAI-style requests, and we did not record the requests it
+sent upstream. The proxy can alter requests: the provider's
+documentation says this model rejects a temperature setting, so the
+configured value was presumably dropped, and proxies of this kind can
+also add to or relocate the system prompt. The two arms used
+separate proxy instances. By our configuration notes these differed
+only in the rule that disables reasoning, but the instance
+configurations are not in the released material and we cannot verify
+this from recorded requests. An unintended difference between the arms
+therefore cannot be excluded.
+
 \textbf{Missing raw logs.} The raw logs of the controlled experiment
 and the probe transcripts are no longer available. Certificates remain
 independently checkable, but Table~\ref{tab:reasoning} and
@@ -34,7 +46,9 @@ Table~\ref{tab:dissociation} rest on contemporaneous summaries.
 the token budget that accommodates it (64k vs.\ 20k); we argue in
 Section~\ref{sec:experiment} that the budget is a constitutive part
 of the treatment (without it, reasoning calls return empty content)
-and note that the disabled arm never approached its own ceiling.
+and note that every disabled-arm iteration in
+Table~\ref{tab:reasoning} completed, although token use was not
+recorded.
 
 \textbf{Ties, not records.} Every positive result matches a
 best-known value; none improves one. The benchmark suggests small

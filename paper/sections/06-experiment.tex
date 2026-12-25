@@ -23,13 +23,21 @@ independent slices of 10 iterations each. The arms are paired by the
 evolution RNG seed (43, 44, 45 for repeats 1--3 in both arms) and
 executed in alternating order (ON-r1, OFF-r1, ON-r2, \ldots) so that
 machine-load drift affects both arms symmetrically. Everything else
-is held fixed: the same model (Claude Opus 5 via a local
-OpenAI-compatible proxy), the same system message (which, in both arms, recommends
+the harness controls
+is held fixed: the same model (Claude Opus 5), the same system message (which, in both arms, recommends
 searching for symmetric constructions under cyclic ``or other group
 actions'' but names no geometry), full-rewrite
-mutation mode in both arms, temperature 0.8, and the same evaluation
+mutation mode in both arms, a configured temperature of 0.8 (see
+Section~\ref{sec:limitations} on whether it reached the model), and the same evaluation
 pipeline (fitness = mean combined score over two solver seeds, 300\,s
 solver budget per run, hard kill at 320\,s).
+
+\textbf{Serving path.} Both arms called the model through the same local
+proxy software, but through two instances with different
+configurations. The instance for the disabled arm rewrote each request
+to turn reasoning off; the instance for the enabled arm was configured
+as a copy without that rule, so reasoning ran at the model's default.
+Section~\ref{sec:limitations} states what this leaves unverified.
 
 \textbf{Treatment definition.} The treatment is ``extended reasoning
 with a token budget that accommodates it''. The reasoning-enabled arm
@@ -91,10 +99,11 @@ attempts without a single structural jump.
 One procedural incident is disclosed for completeness: the first
 execution of OFF-r3 was invalidated by provider-side rate limiting
 (48 HTTP-429 responses; only 2 of 10 iterations completed, neither
-improving). The slice was re-run under the identical configuration
-once quota recovered; the re-run (10/10 completed iterations, no
+improving). Both arms drew on the same account quota. The slice was re-run the next morning with the same harness
+configuration, once quota recovered; the re-run (10/10 completed iterations, no
 breakthrough) is the observation reported in
-Table~\ref{tab:reasoning}.
+Table~\ref{tab:reasoning}. This replacement was decided after seeing
+the failed run, and it was not interleaved with an enabled slice.
 
 \subsection{Statistical analysis}
 
