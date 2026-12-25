@@ -24,7 +24,9 @@ evolution RNG seed (43, 44, 45 for repeats 1--3 in both arms) and
 executed in alternating order (ON-r1, OFF-r1, ON-r2, \ldots) so that
 machine-load drift affects both arms symmetrically. Everything else
 is held fixed: the same model (Claude Opus 5 via a local
-OpenAI-compatible proxy), the same system message, full-rewrite
+OpenAI-compatible proxy), the same system message (which, in both arms, recommends
+searching for symmetric constructions under cyclic ``or other group
+actions'' but names no geometry), full-rewrite
 mutation mode in both arms, temperature 0.8, and the same evaluation
 pipeline (fitness = mean combined score over two solver seeds, 300\,s
 solver budget per run, hard kill at 320\,s).
@@ -32,18 +34,17 @@ solver budget per run, hard kill at 320\,s).
 \textbf{Treatment definition.} The treatment is ``extended reasoning
 with a token budget that accommodates it''. The reasoning-enabled arm
 runs with max\_tokens $=64{,}000$ and a 900\,s request timeout,
-because measured reasoning traces consume ${\approx}42$k tokens
-before content emission; the reasoning-disabled arm retains the
+because a trial call before the experiment used 47{,}686 output tokens
+in total, for a program of about 20k characters; the reasoning-disabled arm retains the
 campaign configuration (max\_tokens $=20{,}000$, 600\,s timeout). We
 disclose this as a bundled confound rather than attempt to equalize
 budgets: a reasoning call \emph{requires} the larger budget (at 20k
 tokens the reasoning path produces empty content,
-Section~\ref{sec:campaign}), while the disabled arm never approached
-its 20k ceiling (zero truncation events across all disabled-arm
-calls; typical completions of 7--9k tokens). The effective budget
-available for \emph{content} is therefore comparable across arms; the
-additional tokens in the enabled arm are consumed by reasoning
-itself.
+Section~\ref{sec:campaign}), while all
+30 disabled-arm iterations reported in Table~\ref{tab:reasoning}
+completed under the 20k ceiling. Per-call token usage was not recorded
+in either arm, so we cannot quantify how much of the enabled arm's
+budget went to reasoning, nor compare the arms at equal token cost.
 
 \subsection{Results}
 
@@ -59,7 +60,7 @@ frozen plateau state (best prior: 0.5423 / 977 blocks).}
 \small
 \begin{tabular}{llccccc}
 \toprule
-Slice & Reasoning & Seed & Valid iters & First improv.\ (slice iter)
+Slice & Reasoning & Seed & Completed & First improv.\ (slice iter)
 & Best score / cost & Breakthrough \\
 \midrule
 ON-r1  & enabled  & 43 & 10/10 & 8 & 0.8581 / \textbf{620} & yes \\
@@ -73,7 +74,10 @@ OFF-r3 & disabled & 45 & 10/10 & --- & 0.5423 / 977 & no \\
 \end{tabular}
 \end{table}
 
-Every reasoning-enabled slice broke the plateau, and each reached
+``Completed'' counts finished iterations, not valid programs: in ON-r1,
+the only slice whose ten child scores all survive in our records, three children reached 620,
+six scored below the plateau, and one was invalid. Every
+reasoning-enabled slice broke the plateau, and each reached
 \emph{exactly} 620 blocks --- the affine construction re-emerged
 independently in all three repeats, from different parents and
 different LLM samples. No reasoning-disabled slice produced anything
@@ -88,16 +92,17 @@ One procedural incident is disclosed for completeness: the first
 execution of OFF-r3 was invalidated by provider-side rate limiting
 (48 HTTP-429 responses; only 2 of 10 iterations completed, neither
 improving). The slice was re-run under the identical configuration
-once quota recovered; the re-run (10/10 valid iterations, no
+once quota recovered; the re-run (10/10 completed iterations, no
 breakthrough) is the observation reported in
 Table~\ref{tab:reasoning}.
 
 \subsection{Statistical analysis}
 
 Under the null hypothesis that reasoning mode does not affect
-breakthrough probability, the observed split (3/3 vs.\ 0/3) has
-one-sided Fisher exact probability $p = 1/\binom{6}{3} = 0.05$. Two
-supporting observations lie outside the pre-registered design: the
+breakthrough probability, the observed split (3/3 vs.\ 0/3) has one-sided Fisher exact probability $p = 1/\binom{6}{3} = 0.05$
+(two-sided $p = 0.10$). With three slices per arm this is the smallest
+one-sided value the design can produce. Two supporting observations
+lie outside the controlled design: the
 original discovery slice (reasoning-enabled, breakthrough to 620;
 including it gives 4/4 vs.\ 0/3, $p = 1/35 \approx 0.029$) and the 25
 reasoning-disabled full-rewrite iterations of
@@ -106,8 +111,8 @@ marginal: every success reduced the best-known-to-us cost by 357
 blocks (36\%), from the plateau at 977 to the 30-year-old best-known
 value.
 
-We emphasize the scope of the claim: this experiment establishes that
-extended reasoning was decisive \emph{for this model, on this
+We emphasize the scope of the claim: this experiment supports the
+reading that extended reasoning was decisive \emph{for this model, on this
 plateau, in this loop} --- a structural-paradigm-shift setting. It
 does not claim that reasoning helps uniformly; published ablations in
 other task families report mixed and even negative effects
@@ -116,11 +121,10 @@ observed here noteworthy.
 
 \subsection{Cost analysis and a practical recipe}
 
-Reasoning calls are expensive: measured completions consumed
-${\approx}47.7$k output tokens per call (of which ${\approx}42$k
-reasoning) versus 7--9k for disabled-arm calls --- roughly a
-five-fold output-token cost, with ${\sim}$9--10 minute latency per
-call. The experiment thus supports a two-tier operating recipe for
+Reasoning calls are expensive: the single
+call we measured used 47.7k output tokens and took 564\,s. We did not
+measure disabled-arm calls and therefore give no cost ratio. The
+experiment suggests a two-tier operating recipe for
 LLM-evolutionary search, echoing but sharpening the fast/strong model
 split of AlphaEvolve: run routine incremental evolution with cheap
 non-reasoning calls, and spend reasoning-enabled calls \emph{only

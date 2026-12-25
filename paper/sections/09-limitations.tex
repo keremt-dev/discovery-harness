@@ -1,13 +1,34 @@
 \section{Limitations and Threats to Validity}\label{sec:limitations}
 
 \textbf{Causal claim scope.} The controlled experiment has $k=3$ per
-arm (the smallest design admitting $p \le 0.05$ on a clean split),
+arm (the smallest design admitting one-sided $p \le 0.05$ on a clean
+split; the two-sided value is $0.10$),
 one model family (Claude Opus 5; the engine model was never run with
 reasoning), one plateau, one problem. We therefore claim
 decisiveness of reasoning mode \emph{in this setting}, not
 universality; the mixed ablation literature
 (Section~\ref{sec:related}) suggests the effect is regime-dependent,
 and characterizing that regime is future work.
+
+\textbf{Later runs on other cells.} After the experiment we ran
+reasoning-enabled slices on two further cells, without a
+reasoning-disabled control. On $C(81,9,3)$, starting from the best-known
+1170 blocks, the 64k-token setting returned no code in 10 of 10
+iterations; with 100k tokens and medium effort all 10 iterations
+completed and none improved on 1170. On $C(24,6,4)$, 10 iterations
+improved 1054 to 993 blocks, still far from the best-known 784. The
+breakthrough of Section~\ref{sec:experiment} thus did not recur in
+these slices, and its token setting does not transfer unchanged.
+
+\textbf{Benchmark selection.} The benchmark cells were chosen after
+exploratory runs had revealed most outcomes
+(Section~\ref{sec:benchmark}), so the 22/29 rate describes this cell
+set and should not be read as an estimate for the repository at large.
+
+\textbf{Missing raw logs.} The raw logs of the controlled experiment
+and the probe transcripts are no longer available. Certificates remain
+independently checkable, but Table~\ref{tab:reasoning} and
+Table~\ref{tab:dissociation} rest on contemporaneous summaries.
 
 \textbf{Bundled treatment.} Reasoning mode could not be isolated from
 the token budget that accommodates it (64k vs.\ 20k); we argue in
@@ -35,13 +56,12 @@ claims rest on our own instrument. The instrument is calibrated
 against theory (Fort--Hedlund exact cells, bound invariants), against
 our independent enumerator's proofs, and headline solutions are
 re-verified by a standalone stdlib verifier that shares no code with
-the harness --- but all of these were written within this project; we
-release everything for third-party re-verification.
+the harness --- but all of these were written within this project; we release the code
+and certificates for third-party re-verification.
 
-\textbf{Contamination residuals.} Section~\ref{sec:contamination}
-dissociates retrieval from the reasoning-to-code pathway but cannot
-prove the absence of memorized material in model weights; probes ran
-in single configurations.
+\textbf{Contamination residuals.} The construction is in the literature and
+probably in the training data. Our two probes were single calls and do
+not separate recall from derivation (Section~\ref{sec:contamination}).
 
 \textbf{Engineering external validity.} The ensemble-seeding
 pathology, waste dynamics, and proxy-level fixes are reported for one

@@ -34,3 +34,5 @@ paper/arxiv/
 paper/chk.log
 paper/telo-anon/
 !paper/telo-anon-review.pdf
+# main.tex derlemesi icin gereken kendi figurumuz
+!paper/figures/f2-campaign-timeline.pdf

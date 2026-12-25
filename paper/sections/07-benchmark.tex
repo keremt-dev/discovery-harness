@@ -1,28 +1,45 @@
-\section{Pre-registered Benchmark and Generalization}\label{sec:benchmark}
+\section{Fixed-Protocol Benchmark and Generalization}\label{sec:benchmark}
 
 \subsection{Protocol}
 
-To turn the single-cell result of Section~\ref{sec:experiment} into a
-generalization claim we froze a benchmark protocol \emph{before}
-executing any benchmark run (the protocol text was committed to the
-project repository prior to execution; the results section was
-appended afterwards without modifying the protocol --- the commit
-timestamps are public).
+To measure how far the program found in Section~\ref{sec:experiment}
+carries beyond its training cell, we fixed a benchmark protocol
+(cells, budgets, seeds, artifacts) and committed it to the project
+repository before executing the benchmark runs. The results section
+was appended afterwards without modifying the protocol. This section
+measures the \emph{program}; it is not evidence about reasoning mode.
+
+\textbf{What was known beforehand.} This is not a pre-registration in
+the usual sense, because the cells were chosen after exploratory runs
+on them. Two days before the protocol was committed, the same evolved
+program had already been run (seed 0) on 22 of the 29 cells: the
+training cell, all fifteen AFFINE-HOLDOUT and both AFFINE-BOUNDARY
+cells (an exploratory sweep), and $C(7,3,2)$, $C(13,3,2)$,
+$C(24,6,4)$ and $C(28,9,3)$ (a regression check). The other seven
+cells had been run three days before with an earlier evolved program
+of the same campaign. Of the 22 ties reported below, 18 had already
+been obtained with this program and three more ($C(21,10,3)$,
+$C(20,12,4)$, $C(25,16,4)$) with the earlier one; only
+$C(23,10,3)=24$ was new. The benchmark therefore adds a uniform
+protocol, repeated seeds, and a baseline to results that were largely
+known; it is not a blind test.
 
 \textbf{Cells and roles.} The benchmark comprises 29 cells $C(v,k,t)$
 of the covering repository, partitioned into five roles: (i) two
 GATE cells whose optima are proven by our own exhaustive enumeration
-(instrument health); (ii) the single TRAINING cell $C(32,8,4)$, the
-only cell ever present in the evolutionary fitness signal --- it is
-retained in the table for transparency but excluded from all
+(instrument health); (ii) the TRAINING cell $C(32,8,4)$, the only cell in the fitness signal of
+the marathon that produced the final program --- it is retained in the table for transparency but excluded from all
 generalization statements; (iii) fifteen AFFINE-HOLDOUT cells,
 prime-power universes where the discovered affine construction is
 applicable; (iv) two AFFINE-BOUNDARY cells where the construction
 applies but the archive value is strictly better than the pure
 construction; and (v) nine NON-PRIME-POWER cells where the affine
 path is inapplicable and any quality must come from the evolved
-generic search machinery. None of the 28 non-training cells was ever
-evaluated by the evolution loop.
+generic search machinery. The marathon started from an artifact of an earlier evolution run
+whose fitness set was $C(28,9,3)$, $C(32,8,4)$ and $C(13,3,2)$, so
+$C(28,9,3)$ and $C(13,3,2)$ also influenced the program's ancestry.
+The remaining 26 cells never entered a fitness signal in this
+lineage.
 
 \textbf{Runs.} Two pinned artifacts are compared: the pre-evolution
 seed solver (baseline; one run, seed 0) and the final evolved program
@@ -42,9 +59,10 @@ Table~\ref{tab:benchmark} gives the full benchmark; no row is
 omitted.
 
 \begin{table}
-\caption{Pre-registered 29-cell benchmark. Archive $=$ best-known
-value (frozen La Jolla repository, cross-checked against its live
-successor). Evolved column shows the range over three seeds (single
+\caption{Fixed-protocol 29-cell benchmark. Archive $=$ value in the
+frozen La Jolla repository. $^{\ddagger}$The live successor lists 55
+for $C(32,18,5)$ (improved in 2024; noticed after the benchmark), so
+the gap to the current best-known value is $+44$. Evolved column shows the range over three seeds (single
 number $=$ all seeds identical). $^{*}$proven optimal by our
 enumerator; $^{\dagger}$prime-power universe, but the affine
 construction is inapplicable at $(k,t)=(16,4)$.}
@@ -73,7 +91,7 @@ $C(64,4,3)$  & AFFINE-H & 10416    & 12986 & 10416 & tie \\
 $C(81,3,2)$  & AFFINE-H & 1080     & 1152  & 1080  & tie \\
 $C(81,9,3)$  & AFFINE-H & 1170     & 2504  & 1170  & tie \\
 $C(27,10,3)$ & AFFINE-B & 35       & 59    & 36    & behind $+1$ \\
-$C(32,18,5)$ & AFFINE-B & 56       & 119   & 99--100 & behind $+43$ \\
+$C(32,18,5)$ & AFFINE-B & 56$^{\ddagger}$ & 119   & 99--100 & behind $+43$ \\
 $C(24,6,4)$  & NON-PP   & 784      & 1171  & 1047--1049 & behind $+263$ \\
 $C(28,9,3)$  & NON-PP   & 56       & 90    & 58--70 & behind $+2$ \\
 $C(21,10,3)$ & NON-PP   & 18       & 25    & 18    & tie \\
@@ -90,8 +108,8 @@ $C(22,15,5)$ & NON-PP   & 22       & 35    & 29--30 & behind $+7$ \\
 \textbf{Summary.} The single evolved program matches the best-known
 value in 22 of 29 cells; all 22 ties were re-verified by the
 independent verifier (22/22 valid). The pre-evolution baseline is
-strictly worse in 27 of 29 cells (equal only on the two smallest
-instances). Seed stability is high: in 25 of 29 cells all three
+strictly worse in 25 of 29 cells (equal on the four smallest
+instances: $C(7,3,2)$, $C(13,3,2)$, $C(8,4,3)$, $C(9,3,2)$). Seed stability is high: in 25 of 29 cells all three
 seeds returned \emph{identical} costs, an empirical corroboration of
 the work-counter determinism contract imposed on evolved programs
 (Section~\ref{sec:harness}); where variance appears it is narrow
@@ -100,12 +118,15 @@ the work-counter determinism contract imposed on evolved programs
 
 \subsection{Generalization analysis}
 
-Four independent lines support the generalization claim.
+Four observations bear on generalization.
 
-\textbf{Holdout discipline.} 28 of 29 cells never appeared in any
-fitness signal; the loop optimized against exactly one cell. The 21
-non-training ties are therefore out-of-training results in the
-strictest sense available to an evolutionary pipeline.
+\textbf{Holdout discipline.} 26 of 29 cells never appeared in a fitness signal in the program's
+lineage, and 20 of the 22 ties fall in those cells. They are
+out-of-training results, though not blind ones: we selected the cells
+knowing most of the outcomes. Fourteen of the 20 are cells where the
+affine construction by itself already gives the archive value, so
+they show that one general construction was implemented correctly
+rather than fourteen separate successes.
 
 \textbf{Zero per-cell adaptation.} All runs execute one pinned
 program with the same CLI, no cell-specific parameters, and
@@ -122,19 +143,23 @@ by the evolved generic machinery (incremental-gain greedy, redundancy
 elimination, element-exchange local search with kicks), not by the
 geometric template.
 
-\textbf{Regression guard.} Discovering the affine paradigm did not
-degrade the program elsewhere. Head-to-head against the strongest
+\textbf{Regression check.} On four cells the final program roughly
+held its ground, but it did regress on at least one other. Head-to-head against the strongest
 pre-breakthrough artifact at equal budgets: $C(28,9,3)$ 70 vs.\ 73
 (the post-breakthrough program is \emph{better}), $C(24,6,4)$ 1048
 vs.\ 1042 (within the measured single-seed noise band of anytime
 solvers), and both gate cells at their proven optima for both
-programs.
+programs. A later check found a clear regression: on $C(22,15,5)$ the
+pre-breakthrough program that started the marathon slices reaches the
+archive value 22 in 60\,s (certificate in the repository), whereas the
+final program stays at 29--30. The final program is therefore not
+uniformly better than its ancestors.
 
 \subsection{Negative results}
 
 Seven cells remain behind the archive, and we report them as
 first-class results. The two largest gaps are structural:
-$C(32,18,5)$ ($+43$) exposes the weakness of the padded-flat variant
+$C(32,18,5)$ ($+43$) (against the archived value) exposes the weakness of the padded-flat variant
 of the affine construction, and $C(24,6,4)$ ($+263$) shows that on
 large non-prime-power cells the evolved search machinery alone does
 not approach 1996-era engineered designs --- mirroring, in the

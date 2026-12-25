@@ -97,8 +97,9 @@ Three properties matter for our claims: the code contains \emph{no}
 stored blocks or table values (its only dense numeric literal is a
 list of small primes); it is \emph{general}, deriving the
 construction for any prime-power universe, which
-Section~\ref{sec:benchmark} exploits; and it was produced under a
-loop that never saw the number 620 in any input. The solution was
+Section~\ref{sec:benchmark} exploits; and neither the prompts nor the configurations contained the number
+620 (Section~\ref{sec:contamination} discloses one comment line in
+the instance file that did). The solution was
 captured by the archiving hook in triplicate, re-verified by the
 standalone verifier (35{,}960 of 35{,}960 $t$-subsets covered), and
 cross-checked against the live successor of the frozen repository on
@@ -116,10 +117,11 @@ table values are stored.}
 \subsection{Cost accounting}
 
 For reproducibility budgeting: the marathon consumed approximately
-115 engine-model calls (diff mode, ${\sim}3.4$k output tokens each),
-85 reasoning-disabled flagship calls (full rewrites, 7--9k tokens),
-and 40 reasoning-enabled flagship calls (${\sim}48$k output tokens
-each, dominated by reasoning traces), plus roughly 60 CPU-hours of
+115 engine-model calls (diff mode),
+85 reasoning-disabled flagship calls (full rewrites), and 40
+reasoning-enabled flagship calls. Token usage was not logged per call;
+the one reasoning-enabled call we measured, before the experiment,
+used 47{,}686 output tokens. Add to this roughly 60 CPU-hours of
 evaluation. The entire discovery phase --- from campaign start to the
 verified 620 --- fit in under three days of wall-clock time on one
 desktop machine.

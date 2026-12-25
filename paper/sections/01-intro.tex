@@ -37,20 +37,20 @@ fell to 8\%), and escalated to the conventional remedy --- full
 rewrites by the flagship model --- which produced children clustering
 to the \emph{exact} plateau value from four independent rewrites.
 Then we enabled extended reasoning on the same model, same prompt,
-same frozen population. The first improving iteration rewrote the
+same frozen population, with the larger token and time limits that
+reasoning requires. The first improving iteration rewrote the
 solver around a general finite-geometry construction --- all
 $d$-flats of $\mathrm{AG}(m,p)$ for any prime-power universe --- whose
 block count at $(32,8,4)$ is exactly 620: the repository's best-known
 value, dated 1996, and 357 blocks (36\%) below the plateau. A
-controlled repetition experiment from the frozen state confirmed the
-effect is categorical, not luck: three of three reasoning-enabled
+controlled repetition experiment from the frozen state separated the two arms completely: three of three reasoning-enabled
 slices rediscovered the construction independently; zero of three
-reasoning-disabled slices left the plateau band ($p = 0.05$,
-one-sided Fisher; 55 disabled full-rewrite attempts in total never
+reasoning-disabled slices left the plateau band ($p = 0.05$ one-sided, $0.10$ two-sided Fisher; 55 disabled full-rewrite attempts in total never
 produced a structural change).
 
-We then asked what the discovery is worth beyond its cell. Under a
-benchmark protocol frozen before execution --- 29 cells spanning
+We then asked what the discovery is worth beyond its cell. Under a benchmark protocol fixed before its runs, though after
+exploratory runs had already covered every cell
+(Section~\ref{sec:benchmark}) --- 29 cells spanning
 proven-optimum gates, affine-family holdouts, and cells where the
 affine construction cannot apply --- the single evolved program
 matched the best-known value in 22 cells with zero per-cell
@@ -59,12 +59,11 @@ seven blocks short and the evolved local search closes the gap, and
 four non-prime-power cells served purely by the evolved search
 machinery. All ties were re-verified by a standalone verifier
 sharing no code with the harness. Because ``the model memorized the
-tables'' is the natural objection, we also ran dissociation probes:
-the deployed model, asked directly, declines to state the value of
-$C(32,8,4)$; and asked to emit a covering as plain text with a
-64k-token reasoning budget but no code, it produces zero blocks. The
-capability that matters is not recall but the
-reasoning-to-code-to-execution pathway.
+tables'' is the natural objection, we also ran two single-call probes: asked
+without reasoning, the model declined to state the value of
+$C(32,8,4)$; asked to write out a covering without code, it exhausted
+a 64k-token budget before answering. These probes are suggestive but
+do not exclude contamination (Section~\ref{sec:contamination}).
 
 Our contributions:
 
@@ -76,7 +75,7 @@ a 36\% objective effect, against a backdrop of mixed
 reasoning-ablation results in other task families.
 \item[C2 --- Verified rediscovery at a stagnant frontier]
 (Sections~\ref{sec:campaign}, \ref{sec:benchmark}): 22 of 29
-pre-registered cells tied to best-known values by one evolved
+benchmark cells tied to best-known values by one evolved
 program, every tie independently verified; covering designs enter the
 LLM-evolutionary literature.
 \item[C3 --- An exactness-first, problem-agnostic harness]
@@ -86,15 +85,14 @@ determinism, solution archiving, and leak-audited prompts --- each
 mechanism motivated by a documented failure; plus engineering
 findings (mutation-waste dynamics, an ensemble-seeding pathology)
 reported for reuse.
-\item[C4 --- A contamination-dissociation methodology]
-(Section~\ref{sec:contamination}): value-recall, direct-artifact, and
-code-pathway probes that calibrate what ``rediscovery'' means when
+\item[C4 --- A contamination analysis]
+(Section~\ref{sec:contamination}): audit lines and two exploratory
+probes, with their limits, that help calibrate what ``rediscovery'' means when
 the literature is in the weights.
 \end{description}
 
 Section~\ref{sec:related} reviews related work;
 Section~\ref{sec:limitations} details limitations --- foremost that
 all positive results are ties, not records, and that the causal claim
-is scoped to one model, one plateau, one domain. Everything needed to
-re-verify or extend this work --- harness, certificates, protocols,
-raw logs --- is released as open source.
+is scoped to one model, one plateau, one domain. The harness, configurations, certificates, and benchmark protocol are
+released as open source; the raw run logs are no longer available.
