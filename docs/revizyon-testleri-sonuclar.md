@@ -68,6 +68,66 @@ programla daha önce koşulmuştu. Makale iki oranı yan yana vermeli.
 
 Eşitleme (en iyi seed ≤ arşiv): full 13/32, seed_solver 3/32
 
-## Test 1: parça çıkarma
+## Test 1: parça çıkarma (2026-12-26)
 
-Koşu sürüyor.
+435/435 koşu tamamlandı (dört ardışık dilim, kod değişmeden).
+435 çözümün hepsi ayrı bir sayımla da doğrulandı. Ham veri ve çözümler:
+`data/covering/results/revizyon-parca-cikarma-20261226/`.
+
+**Ana ölçüt: eşitlenen hücre sayısı.** Medyan kıyası, `full` ile 3 seed'in
+medyan blok sayısı farkıdır.
+
+| Kol | Eşitleme | Kaybedilen | Medyanı kötüleşen hücre |
+|---|---|---|---|
+| `full` | 22/29 | – | – |
+| `no_affine` | 13/29 | 9 | 10 |
+| `no_tabu` | 18/29 | 4 | 11 |
+| `no_ruin` | 22/29 | 0 | 2 (1 ve 2 blok) |
+| `construct_only` | 16/29 | 6 | 13 |
+
+- `full`, ağustos tablosundaki 22 eşitlemenin aynısını başka bir makinede verdi.
+- 22 eşitlemenin 16'sı arama olmadan, yalnız kurulumla geliyor. Bunların 15'i
+  afin yapının uygulanabildiği hücrelerdir. Yani bu benchmark'taki başarının
+  büyük kısmı bilinen bir sonlu geometri yapısından gelir.
+- Afin yapı kapanınca kaybedilen 9 hücre: C(32,8,4), C(27,9,3), C(32,4,3),
+  C(32,16,5), C(32,17,5), C(49,7,2), C(49,8,2), C(64,4,3), C(81,9,3).
+- Tabu araması kapanınca kaybedilen 4 hücre: C(20,12,4), C(23,10,3),
+  C(25,16,4), C(49,8,2). C(49,8,2) iki parçaya birden muhtaç.
+- Afin yapının uygulanamadığı 11 hücrede fark yaratan parça tabu aramasıdır:
+  kapanınca 8'inde medyan kötüleşir.
+- Söküp yeniden kurmanın, tabu araması açıkken ölçülebilir bir katkısı yok.
+  Tabu kapalıyken iki hücreyi (C(13,3,2), C(21,10,3)) tek başına kurtarıyor.
+
+| Hücre | Arşiv | full | no_affine | no_tabu | no_ruin | construct_only |
+|---|---|---|---|---|---|---|
+| C(7,3,2) | 7* | **7** | **7** | **7** | **7** | **7** |
+| C(13,3,2) | 26* | **26** | **26** | **26** | **26** | 28–29 |
+| C(32,8,4) | 620 | **620** | 1055–1058 | **620** | **620** | **620** |
+| C(8,4,3) | 14* | **14** | **14** | **14** | **14** | **14** |
+| C(9,3,2) | 12* | **12** | **12** | **12** | **12** | **12** |
+| C(16,4,3) | 140* | **140** | **140–144** | **140** | **140** | **140** |
+| C(16,8,4) | 30* | **30** | **30** | **30** | **30** | **30** |
+| C(25,5,2) | 30* | **30** | **30** | **30** | **30** | **30** |
+| C(27,3,2) | 117* | **117** | **117** | **117** | **117** | **117** |
+| C(27,9,3) | 39* | **39** | 47–62 | **39** | **39** | **39** |
+| C(32,4,3) | 1240* | **1240** | 1305–1306 | **1240** | **1240** | **1240** |
+| C(32,16,5) | 62* | **62** | 190 | **62** | **62** | **62** |
+| C(32,17,5) | 62 | **62** | 137–138 | **62** | **62** | **62** |
+| C(49,7,2) | 56* | **56** | 68–69 | **56** | **56** | **56** |
+| C(49,8,2) | 49 | **49** | 51–52 | 54 | **49** | 56 |
+| C(64,4,3) | 10416* | **10416** | 11504–11510 | **10416** | **10416** | **10416** |
+| C(81,3,2) | 1080* | **1080** | **1080** | **1080** | **1080** | **1080** |
+| C(81,9,3) | 1170 | **1170** | 1879–1886 | **1170** | **1170** | **1170** |
+| C(27,10,3) | 35 | 36 | 36 | 38–39 | 36 | 39 |
+| C(32,18,5) | 56 | 99–100 | 100–101 | 106–107 | 99–100 | 107 |
+| C(24,6,4) | 784 | 1047–1048 | 1045–1050 | 1089–1094 | 1049–1050 | 1130–1134 |
+| C(28,9,3) | 56 | 57–62 | 58–66 | 78–80 | 58–69 | 82 |
+| C(21,10,3) | 18 | **18** | **18** | **18** | **18** | 25 |
+| C(20,12,4) | 20 | **20–21** | **20–21** | 26–27 | **20** | 28–30 |
+| C(23,10,3) | 24 | **24** | **24** | 25–30 | **24** | 33 |
+| C(25,16,4) | 17 | **17** | **17** | 19–21 | **17** | 22–23 |
+| C(30,12,3) | 30 | 31 | 31 | 43 | 31 | 44–45 |
+| C(30,9,3) | 66 | 90 | 90 | 98–100 | 90–91 | 100–102 |
+| C(22,15,5) | 22 | 29–30 | 28–30 | 31–32 | 28–30 | 32–34 |
+
+Eşitleme (en iyi seed ≤ arşiv): full 22/29, no_affine 13/29, no_tabu 18/29, no_ruin 22/29, construct_only 16/29

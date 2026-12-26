@@ -1018,6 +1018,13 @@ LLM'siz adaptör kontrolü (covering; kredi yakmadan boru hattı testi):
 DISCOVERY_PROBLEM=covering COVERING_SEED_TIME_S=3 DISCOVERY_SOLVER_TIMEOUT_S=25 DISCOVERY_INSTANCE="data/covering/instances/cover-v28-k9-t3.cover;data/covering/instances/cover-v32-k8-t4.cover;data/covering/instances/cover-v13-k3-t2.cover" python harness/evolve_evaluator.py problems/covering/seed_solver.py
 ```
 
+Makale revizyonu testleri (LLM'siz; protokol `docs/revizyon-testleri-protokol.md`,
+sonuç `docs/revizyon-testleri-sonuclar.md`; `--test unseen|ablation`, kaldığı yerden sürer):
+
+```bash
+python -m problems.covering.paper_tests run --test ablation --out runs/revizyon/ablation --jobs 3
+```
+
 Referans olarak cvrp-discovery'de **fiilen çalışan** komutlar:
 
 ```bash
