@@ -25,9 +25,9 @@ Arşivin altında değer yok.
 değeri en çok 50 blok olan 15 hücrenin 12'si, 50'den büyük 17 hücrenin 1'i
 eşitlendi. Fark yaratan şey büyük olasılıkla çözüm boyutu.
 
-**Yorum:** Benchmark'taki 22/29 (%76) oranı genellenemez. O hücrelerin bir
-kısmı afin yapıya uyduğu veya daha önce eşitlendiği için seçilmişti. Makale
-iki oranı yan yana vermeli.
+**Yorum:** Benchmark'taki 22/29 (%76) oranı genellenemez. O 29 hücrenin 15'i
+afin yapıya uyan grup olarak seçilmişti (rol `AFİN-H`), 22'si de aynı
+programla daha önce koşulmuştu. Makale iki oranı yan yana vermeli.
 
 *: arşivin alt sınırına eşit, yani optimal olduğu bilinen değer. Kalın: eşitleme.
 
